@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f4">
+  <title>Please Forgive Me ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <div class="brand">♡ <span>Please Forgive Me</span></div>
+    <div class="top-actions">
+      <button class="music-btn" id="musicBtn" type="button">♫ Play our song</button>
+      <button class="edit-btn" id="editBtn" type="button" aria-label="Open editor">✎ Edit</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="progress" aria-label="Page progress">
+      <span class="progress-fill" id="progressFill"></span>
+    </div>
+    <div class="page-count" id="pageCount">01 / 05</div>
+
+    <section class="page active" data-page="0">
+      <div class="hero-card">
+        <div class="eyebrow">A little note from my heart</div>
+        <div class="cover-frame"><img id="coverImage" alt="Our special memory" hidden><div class="image-placeholder" id="coverPlaceholder">♡<small>Add your favourite photo in Edit</small></div></div>
+        <h1 id="coverTitle">I'm truly sorry, my love ❤️</h1>
+        <p class="lead" id="coverSubtitle">There are things my heart wants you to know...</p>
+        <button class="primary next" type="button">Open my heart <span>♡</span></button>
+      </div>
+      <div class="tiny-note">made with love, just for you</div>
+    </section>
+
+    <section class="page" data-page="1">
+      <div class="section-heading"><span class="eyebrow">Page two · From my heart</span><h2>What I wish I could say...</h2></div>
+      <div class="thought-layout">
+        <img class="thought-photo photo-one" id="thoughtImage1" alt="A favourite memory" hidden>
+        <div class="letter-card"><div class="letter-heart">♡</div><p id="thoughts"></p><div class="signature">With all my heart</div></div>
+        <img class="thought-photo photo-two" id="thoughtImage2" alt="Another favourite memory" hidden>
+      </div>
+      <button class="primary next" type="button">A little more <span>♡</span></button>
+    </section>
+
+    <section class="page" data-page="2">
+      <div class="section-heading"><span class="eyebrow">Page three · A memory</span><h2>A little moment for you</h2><p id="videoCaption">A little memory, just for you ❤️</p></div>
+      <div class="video-frame" id="videoFrame"><video id="memoryVideo" controls playsinline hidden></video><div class="video-placeholder" id="videoPlaceholder"><span>▶</span><b>Your video goes here</b><small>Add a little video in Edit</small></div></div>
+      <p class="soft-note">Some moments deserve to be kept close. ♡</p>
+      <button class="primary next" type="button">Keep reading <span>♡</span></button>
+    </section>
+
+    <section class="page" data-page="3">
+      <div class="section-heading"><span class="eyebrow">Page four · Little reminders</span><h2 id="pointsTitle">Things I appreciate about you</h2></div>
+      <div class="points-card"><div class="sparkle">✧</div><ul id="pointsList"></ul></div>
+      <button class="primary next" type="button">One last page <span>♡</span></button>
+    </section>
+
+    <section class="page" data-page="4">
+      <div class="final-card">
+        <div class="final-heart">♡</div>
+        <div class="eyebrow">Page five · From me to you</div>
+        <h2 id="thankYouTitle">Thank you for being you ❤️</h2>
+        <p id="thankYou"></p>
+        <div class="final-sign">Always with love <span>♡</span></div>
+        <div class="end-decoration">♡ &nbsp; ♡ &nbsp; ♡</div>
+      </div>
+      <p class="soft-note">Thank you for reading my little letter.</p>
+    </section>
+  </main>
+
+  <footer>with love, always <span>♡</span></footer>
+
+  <div class="editor-backdrop" id="editorBackdrop" hidden>
+    <aside class="editor">
+      <div class="editor-head"><div><span class="eyebrow">Your private workspace</span><h2>Edit your apology</h2></div><button class="close-editor" id="closeEditor" aria-label="Close">×</button></div>
+      <p class="editor-intro">Add your own words and memories. When you're finished, export the content file and replace <b>content.json</b> in your GitHub repository.</p>
+      <label>Page 1 title<input id="f-title" type="text"></label>
+      <label>Page 1 subtitle<input id="f-subtitle" type="text"></label>
+      <label>Page 1 image<input id="f-coverImage" type="file" accept="image/*"></label>
+      <label>Page 2 thoughts<textarea id="f-thoughts" rows="5"></textarea></label>
+      <label>Page 2 upper-right image<input id="f-thoughtImage1" type="file" accept="image/*"></label>
+      <label>Page 2 lower-left image<input id="f-thoughtImage2" type="file" accept="image/*"></label>
+      <label>Page 3 video<input id="f-video" type="file" accept="video/*"></label>
+      <label>Page 3 video caption<input id="f-videoCaption" type="text"></label>
+      <label>Page 4 heading<input id="f-pointsTitle" type="text"></label>
+      <label>Page 4 points <small>Write one point per line.</small><textarea id="f-points" rows="6"></textarea></label>
+      <label>Page 5 heading<input id="f-thankYouTitle" type="text"></label>
+      <label>Page 5 final message<textarea id="f-thankYou" rows="6"></textarea></label>
+      <label>Background music<input id="f-bgm" type="file" accept="audio/*"></label>
+      <div class="editor-actions"><button class="secondary" id="resetBtn" type="button">Reset preview</button><button class="primary" id="exportBtn" type="button">Download content.json ↓</button></div>
+      <p class="editor-hint" id="editorHint">Tip: after downloading, upload the new content.json to GitHub and commit the change. Your live link stays the same.</p>
+    </aside>
+  </div>
+
+  <audio id="bgmAudio" loop></audio>
+  <script src="app.js"></script>
+</body>
+</html>
